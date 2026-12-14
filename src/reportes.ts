@@ -32,7 +32,7 @@ export function useReportes() {
         setCargando(false);
       },
     );
-  }, [user?.uid, perfil?.rol]);
+  }, [user, perfil]);
 
   return { reportes, cargando, error };
 }

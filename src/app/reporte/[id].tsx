@@ -37,7 +37,7 @@ export default function Detalle() {
   const [carga, setCarga] = useState<"cargando" | "listo" | "noexiste">(
     "cargando",
   );
-  const [nuevo, setNuevo] = useState<Estado>("Recibido");
+  const [nuevo, setNuevo] = useState<Estado | null>(null);
   const [nota, setNota] = useState("");
   const [mensaje, setMensaje] = useState("");
   const [ocupado, setOcupado] = useState(false);
@@ -59,17 +59,14 @@ export default function Detalle() {
     );
   }, [id]);
 
-  useEffect(() => {
-    if (r) setNuevo(r.estado);
-  }, [r?.estado]);
-
   const personal = perfil?.rol === "personal";
   const dueno = !personal && !!r && r.uid === user?.uid;
 
   async function guardar() {
     if (!r) return;
     const texto = nota.trim();
-    if (nuevo === r.estado && !texto) {
+    const elegido = nuevo ?? r.estado;
+    if (elegido === r.estado && !texto) {
       setMensaje("Cambia el estado o escribe una nota.");
       return;
     }
@@ -77,18 +74,19 @@ export default function Detalle() {
     setMensaje("");
     try {
       await updateDoc(doc(db, "reportes", r.id), {
-        estado: nuevo,
+        estado: elegido,
         confirmado:
-          nuevo === "Resuelto" && r.estado === "Resuelto"
+          elegido === "Resuelto" && r.estado === "Resuelto"
             ? !!r.confirmado
             : false,
         historial: arrayUnion({
-          estado: nuevo,
+          estado: elegido,
           fecha: Date.now(),
           nota: texto,
         }),
       });
       setNota("");
+      setNuevo(null);
       setMensaje("Actualización guardada.");
     } catch {
       setMensaje("No se pudo guardar. Revisa tu conexión.");
@@ -218,7 +216,7 @@ export default function Detalle() {
                 <Chip
                   key={s}
                   titulo={s}
-                  activo={nuevo === s}
+                  activo={(nuevo ?? r.estado) === s}
                   onPress={() => setNuevo(s)}
                 />
               ))}

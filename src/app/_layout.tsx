@@ -23,7 +23,7 @@ function Guardia() {
     if (cargando) return;
     if (!user && !enAcceso) router.replace("/login");
     if (user && enAcceso) router.replace("/");
-  }, [user, cargando, enAcceso]);
+  }, [user, cargando, enAcceso, router]);
 
   return (
     <>

@@ -21,7 +21,7 @@ export default function TabsLayout() {
         options={{
           title: "Inicio",
           tabBarIcon: ({ color }) => (
-            <Icon name="home" size={22} color={color} />
+            <Icon name="home" size={22} color={color as string} />
           ),
         }}
       />
@@ -30,7 +30,7 @@ export default function TabsLayout() {
         options={{
           title: "Reportes",
           tabBarIcon: ({ color }) => (
-            <Icon name="list" size={22} color={color} />
+            <Icon name="list" size={22} color={color as string} />
           ),
         }}
       />
@@ -39,7 +39,7 @@ export default function TabsLayout() {
         options={{
           title: "Perfil",
           tabBarIcon: ({ color }) => (
-            <Icon name="person" size={22} color={color} />
+            <Icon name="person" size={22} color={color as string} />
           ),
         }}
       />
